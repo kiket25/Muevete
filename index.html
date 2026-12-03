@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Muévete · Tu entreno full body fácil</title>
+  <meta name="description" content="App sencilla para entrenar en el gimnasio 2 días por semana: rutinas full body de 40 o 60 minutos, cómo hacer bien cada ejercicio, registro de pesos y récords.">
+  <meta name="theme-color" content="#0e1116">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Muévete">
+  <link rel="manifest" href="manifest.webmanifest?v=20261203">
+  <link rel="icon" href="assets/icon.svg?v=20261203" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png?v=20261203">
+  <link rel="stylesheet" href="styles.css?v=20261203">
+  <script defer src="lib/manifest.js?v=20261203"></script>
+  <script defer src="main.js?v=20261203"></script>
+</head>
+<body>
+  <div class="app">
+    <main id="main">
+      <!-- HOY / ENTRENO -->
+      <section class="view is-active" id="v-today" aria-labelledby="t-today">
+        <header class="top">
+          <p class="eyebrow" id="greet">Hola</p>
+          <h1 id="t-today">Muévete</h1>
+          <p class="sub">Tu entreno full body, fácil y a tu ritmo.</p>
+        </header>
+        <div id="today-body">
+          <noscript><p class="card">Esta app necesita JavaScript activado para funcionar.</p></noscript>
+        </div>
+      </section>
+
+      <!-- EJERCICIOS -->
+      <section class="view" id="v-library" aria-labelledby="t-lib" hidden>
+        <header class="top">
+          <p class="eyebrow">Guía</p>
+          <h2 class="h1" id="t-lib">Ejercicios</h2>
+          <p class="sub">Toca uno para ver cómo se hace bien.</p>
+        </header>
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="lib-q" type="search" placeholder="Buscar ejercicio…" aria-label="Buscar ejercicio" autocomplete="off">
+        </div>
+        <div class="chips" id="lib-filters" role="tablist" aria-label="Filtrar por grupo"></div>
+        <div id="lib-list" class="list"></div>
+      </section>
+
+      <!-- PROGRESO -->
+      <section class="view" id="v-progress" aria-labelledby="t-prog" hidden>
+        <header class="top">
+          <p class="eyebrow">Tu evolución</p>
+          <h2 class="h1" id="t-prog">Progreso</h2>
+          <p class="sub">Récords, ranking de mejora y logros.</p>
+        </header>
+        <div id="progress-body"></div>
+      </section>
+
+      <!-- AJUSTES -->
+      <section class="view" id="v-settings" aria-labelledby="t-set" hidden>
+        <header class="top">
+          <p class="eyebrow">A tu medida</p>
+          <h2 class="h1" id="t-set">Ajustes</h2>
+        </header>
+        <div id="settings-body"></div>
+      </section>
+    </main>
+
+    <!-- Temporizador de descanso -->
+    <div class="restbar" id="restbar" hidden role="timer" aria-live="polite">
+      <div class="restbar-fill" id="rest-fill"></div>
+      <div class="restbar-row">
+        <span class="restbar-label">Descanso</span>
+        <strong class="restbar-time" id="rest-time">1:30</strong>
+        <button type="button" class="pill" data-rest="-15">−15 s</button>
+        <button type="button" class="pill" data-rest="15">+15 s</button>
+        <button type="button" class="pill pill-accent" data-rest="skip">Saltar</button>
+      </div>
+    </div>
+
+    <!-- Navegación inferior -->
+    <nav class="tabbar" aria-label="Secciones">
+      <button type="button" class="tab is-active" data-view="today" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+        <span id="tab-today-label">Hoy</span><i class="live-dot" id="live-dot" hidden></i>
+      </button>
+      <button type="button" class="tab" data-view="library">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>
+        <span>Ejercicios</span>
+      </button>
+      <button type="button" class="tab" data-view="progress">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg>
+        <span>Progreso</span>
+      </button>
+      <button type="button" class="tab" data-view="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Hoja inferior (detalles, confirmaciones) -->
+  <div class="sheet-wrap" id="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-grip" data-close></div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
